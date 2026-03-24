@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法律关系图 - Fund B 跨境基金结构</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #fff;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .header h1 { font-size: 18px; color: #333; font-weight: 600; }
+        .header-actions { display: flex; gap: 12px; }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #1976d2; color: white; }
+        .btn-primary:hover { background: #1565c0; }
+        .btn-secondary { background: #f5f5f5; color: #333; border: 1px solid #ddd; }
+        .btn-secondary:hover { background: #e0e0e0; }
+        #excalidraw-container { flex: 1; position: relative; overflow: hidden; }
+        .legend {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: rgba(255,255,255,0.95);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 12px;
+        }
+        .legend h3 { font-size: 13px; margin-bottom: 12px; color: #333; }
+        .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .legend-color { width: 16px; height: 16px; border-radius: 4px; border: 2px solid; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚖️ Fund B 跨境基金结构图</h1>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="exportImage()">📷 导出图片</button>
+        </div>
+    </div>
+    
+    <div id="excalidraw-container"></div>
+    
+    <div class="legend">
+        <h3>图例</h3>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #e8f5e9; border-color: #388e3c;"></div>
+            <span>公司/实体</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #fff3e0; border-color: #f57c00;"></div>
+            <span>基金</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #e3f2fd; border-color: #1976d2;"></div>
+            <span>服务/咨询</span>
+        </div>
+        <div class="legend-item">
+            <span style="font-size: 11px; color: #666;">🇭🇰香港 🇫🇷法国 🇬🇬根西岛 🇨🇳中国</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw.production.min.js"></script>
+    
+    <script>
+        const diagramData = {
+            "type": "excalidraw",
+            "version": 2,
+            "source": "legal-relationship-diagram",
+            "elements": [
+                // 我司(香港子公司) - 左侧
+                {"type": "rectangle", "x": 50, "y": 80, "width": 180, "height": 90, 
+                 "backgroundColor": "#e8f5e9", "strokeColor": "#388e3c", "strokeWidth": 2, 
+                 "id": "hk_sub", "boundElements": [{"type": "text", "id": "hk_sub_text"}]},
+                {"type": "text", "x": 140, "y": 115, "text": "🇭🇰 我司(香港子公司)", "fontSize": 13, 
+                 "textAlign": "center", "verticalAlign": "middle", "containerId": "hk_sub", "id": "hk_sub_text"},
+                {"type": "text", "x": 140, "y": 135, "text": "HoldCo", "fontSize": 11, 
+                 "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#666"},
+
+                // 法方（法国公司）- 左侧下方
+                {"type": "rectangle", "x": 50, "y": 250, "width": 180, "height": 90, 
+                 "backgroundColor": "#e8f5e9", "strokeColor": "#388e3c", "strokeWidth": 2, 
+                 "id": "french_co", "boundElements": [{"type": "text", "id": "french_co_text"}]},
+                {"type": "text", "x": 140, "y": 285, "text": "🇫🇷 法方(法国公司)", "fontSize": 13, 
+                 "textAlign": "center", "verticalAlign": "middle", "containerId": "french_co", "id": "french_co_text"},
+                {"type": "text", "x": 140, "y": 305, "text": "French Co", "fontSize": 11, 
+                 "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#666"},
+
+                // GP公司 - 中间
+                {"type": "rectangle", "x": 400, "y": 165, "width": 200, "height": 100, 
+                 "backgroundColor": "#e8f5e9", "strokeColor": "#388e3c", "strokeWidth": 2, 
+                 "id": "gp", "boundElements": [{"type": "text", "id": "gp_text"}]},
+                {"type": "text", "x": 500, "y": 200, "text": "🇬🇬 GP公司", "fontSize": 14, 
+                 "textAlign": "center", "verticalAlign": "middle", "containerId": "gp", "id": "gp_text"},
+                {"type": "text", "x": 500, "y": 225, "text": "根西实体 | General Partner", "fontSize": 11, 
+                 "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#666"},
+
+                // Fund B - 右侧
+                {"type": "rectangle", "x": 750, "y": 165, "width": 220, "height": 100, 
+                 "backgroundColor": "#fff3e0", "strokeColor": "#f57c00", "strokeWidth": 2, 
+                 "id": "fundb", "boundElements": [{"type": "text", "id": "fundb_text"}]},
+                {"type": "text", "x": 860, "y": 200, "text": "🇬🇬 Fund B", "fontSize": 16, 
+                 "textAlign": "center", "verticalAlign": "middle", "containerId": "fundb", "id": "fundb_text"},
+                {"type": "text", "x": 860, "y": 225, "text": "根西实体 | 投资基金", "fontSize": 11, 
+                 "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#666"},
+
+                // 我司（中国子公司）- 左下方
+                {"type": "rectangle", "x": 50, "y": 420, "width": 180, "height": 90, 
+                 "backgroundColor": "#e8f5e9", "strokeColor": "#388e3c", "strokeWidth": 2, 
+                 "id": "china_sub", "boundElements": [{"type": "text", "id": "china_sub_text"}]},
+                {"type": "text", "x": 140, "y": 455, "text": "🇨🇳 我司(中国子公司)", "fontSize": 13, 
+                 "textAlign": "center", "verticalAlign": "middle", "containerId": "china_sub", "id": "china_sub_text"},
+                {"type": "text", "x": 140, "y": 475, "text": "Investor", "fontSize": 11, 
+                 "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#666"},
+
+                // 法方子公司 (Advisor) - 下方
+                {"type": "rectangle", "x": 400, "y": 420, "width": 200, "height": 90, 
+                 "backgroundColor": "#e3f2fd", "strokeColor": "#1976d2", "strokeWidth": 2, 
+                 "id": "advisor", "boundElements": [{"type": "text", "id": "advisor_text"}]},
+                {"type": "text", "x": 500, "y": 450, "text": "🇫🇷 法方子公司", "fontSize": 13, 
+                 "textAlign": "center", "verticalAlign": "middle", "containerId": "advisor", "id": "advisor_text"},
+                {"type": "text", "x": 500, "y": 475, "text": "Advisor | 投资顾问", "fontSize": 11, 
+                 "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#666"},
+
+                // 股权关系 - 香港子公司到GP
+                {"type": "arrow", "x": 230, "y": 125, "points": [[0, 0], [85, 60]], 
+                 "strokeColor": "#2e7d32", "strokeWidth": 2.5, "endArrowhead": "arrow"},
+                {"type": "text", "x": 250, "y": 140, "text": "持股 99%", "fontSize": 12, "strokeColor": "#2e7d32", "fontWeight": "bold"},
+
+                // 股权关系 - 法国公司到GP
+                {"type": "arrow", "x": 230, "y": 280, "points": [[0, 0], [85, -15]], 
+                 "strokeColor": "#2e7d32", "strokeWidth": 2.5, "endArrowhead": "arrow"},
+                {"type": "text", "x": 250, "y": 260, "text": "持股 1%", "fontSize": 12, "strokeColor": "#2e7d32"},
+
+                // GP控制Fund B
+                {"type": "arrow", "x": 600, "y": 215, "points": [[0, 0], [70, 0]], 
+                 "strokeColor": "#d84315", "strokeWidth": 3, "endArrowhead": "arrow"},
+                {"type": "text", "x": 620, "y": 195, "text": "控制管理", "fontSize": 13, "strokeColor": "#d84315", "fontWeight": "bold"},
+                {"type": "text", "x": 620, "y": 230, "text": "General Partner", "fontSize": 10, "strokeColor": "#d84315"},
+
+                // 中国子公司认购Fund B
+                {"type": "arrow", "x": 230, "y": 465, "points": [[0, 0], [300, -110], [520, -110]], 
+                 "strokeColor": "#1565c0", "strokeWidth": 2, "endArrowhead": "arrow", "strokeStyle": "dashed"},
+                {"type": "text", "x": 450, "y": 340, "text": "认购 99% 基金份额", "fontSize": 12, "strokeColor": "#1565c0", "backgroundColor": "#fff"},
+                {"type": "text", "x": 450, "y": 360, "text": "(LP)", "fontSize": 11, "strokeColor": "#1565c0"},
+
+                // 法国公司认购Fund B
+                {"type": "arrow", "x": 230, "y": 295, "points": [[0, 0], [200, -20]], 
+                 "strokeColor": "#1565c0", "strokeWidth": 2, "endArrowhead": "arrow", "strokeStyle": "dashed"},
+                {"type": "text", "x": 340, "y": 265, "text": "认购 1% 基金份额", "fontSize": 11, "strokeColor": "#1565c0"},
+                {"type": "text", "x": 340, "y": 285, "text": "(LP)", "fontSize": 10, "strokeColor": "#1565c0"},
+
+                // GP聘请Advisor
+                {"type": "arrow", "x": 500, "y": 265, "points": [[0, 0], [0, 80]], 
+                 "strokeColor": "#7b1fa2", "strokeWidth": 2, "endArrowhead": "arrow", "strokeStyle": "dotted"},
+                {"type": "text", "x": 515, "y": 295, "text": "聘请", "fontSize": 11, "strokeColor": "#7b1fa2"},
+                {"type": "text", "x": 515, "y": 315, "text": "Engage", "fontSize": 9, "strokeColor": "#7b1fa2"},
+
+                // Advisor管理Fund B
+                {"type": "arrow", "x": 600, "y": 465, "points": [[0, 0], [200, -140]], 
+                 "strokeColor": "#6a1b9a", "strokeWidth": 2.5, "endArrowhead": "arrow"},
+                {"type": "text", "x": 680, "y": 380, "text": "提供咨询服务", "fontSize": 11, "strokeColor": "#6a1b9a"},
+                {"type": "text", "x": 680, "y": 400, "text": "管理 Fund B", "fontSize": 12, "strokeColor": "#6a1b9a", "fontWeight": "bold"},
+
+                // 添加注释框
+                {"type": "text", "x": 50, "y": 550, "text": "📋 结构说明:", "fontSize": 14, "fontWeight": "bold"},
+                {"type": "text", "x": 50, "y": 575, "text": "• GP公司由香港子公司(99%)和法国公司(1%)共同持股", "fontSize": 11},
+                {"type": "text", "x": 50, "y": 595, "text": "• GP作为普通合伙人控制Fund B", "fontSize": 11},
+                {"type": "text", "x": 50, "y": 615, "text": "• 中国子公司和法国公司作为LP认购Fund B份额(99%/1%)", "fontSize": 11},
+                {"type": "text", "x": 50, "y": 635, "text": "• 法方子公司担任Advisor，为GP提供咨询并管理Fund B", "fontSize": 11}
+            ],
+            "appState": {
+                "gridSize": 20,
+                "gridStep": 5,
+                "gridModeEnabled": true,
+                "viewBackgroundColor": "#fafafa",
+                "zoom": { "value": 0.75 }
+            }
+        };
+
+        let excalidrawAPI = null;
+
+        const App = () => {
+            const excalidrawRef = React.useRef(null);
+            
+            React.useEffect(() => {
+                excalidrawAPI = excalidrawRef.current;
+            }, []);
+            
+            return React.createElement(
+                React.Fragment,
+                null,
+                React.createElement(
+                    'div',
+                    { style: { height: '100%' } },
+                    React.createElement(ExcalidrawLib.Excalidraw, {
+                        ref: excalidrawRef,
+                        initialData: diagramData,
+                        theme: 'light',
+                        gridMode: true,
+                        UIOptions: {
+                            canvasActions: {
+                                export: false,
+                                loadScene: false,
+                                saveToActiveFile: false
+                            }
+                        }
+                    })
+                )
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('excalidraw-container'));
+        root.render(React.createElement(App));
+
+        async function exportImage() {
+            if (!excalidrawAPI) return;
+            const elements = excalidrawAPI.getSceneElements();
+            const appState = excalidrawAPI.getAppState();
+            const blob = await ExcalidrawLib.exportToBlob({
+                elements, appState, mimeType: 'image/png', quality: 1
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'fund-b-structure.png';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
